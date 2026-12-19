@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Аналитика — Junior Data Analyst{% endblock %}
+{% block content %}
+{% if missing %}
+  {% include "_no_data.html" %}
+{% else %}
+  <h1>Аналитика</h1>
+  <nav class="section-nav" aria-label="Разделы аналитики">
+    {% for chart in charts %}<a href="#{{ chart.id }}">{{ chart.label }}</a>{% endfor %}
+  </nav>
+  <div class="charts-grid">
+    {% for chart in charts %}
+      <section class="chart" id="{{ chart.id }}">{{ chart.html|safe }}</section>
+    {% else %}
+      <div class="panel"><p>Недостаточно данных для построения графиков.</p></div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

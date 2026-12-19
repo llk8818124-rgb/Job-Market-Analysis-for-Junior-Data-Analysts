@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Обзор — Junior Data Analyst{% endblock %}
+{% block content %}
+{% if missing %}
+  {% include "_no_data.html" %}
+{% else %}
+  <h1>Анализ рынка вакансий Junior Data Analyst</h1>
+
+  <div class="cards">
+    {% for label, value in cards %}
+      <div class="card"><span>{{ label }}</span><b>{{ value }}</b></div>
+    {% endfor %}
+  </div>
+
+  <div class="grid-2">
+    <section class="panel">
+      <h2>Топ навыков по словарю</h2>
+      {% if top_skills %}
+        <table>
+          <thead><tr><th>Навык</th><th>Вакансий</th><th>Доля, %</th></tr></thead>
+          <tbody>
+          {% for row in top_skills %}
+            <tr><td>{{ row.skill }}</td><td>{{ row.vacancy_count }}</td><td>{{ row.share_percent }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}<p class="note">Недостаточно данных.</p>{% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Требования к опыту</h2>
+      {% if experience %}
+        <table>
+          <thead><tr><th>Опыт</th><th>Вакансий</th><th>Доля, %</th></tr></thead>
+          <tbody>
+          {% for row in experience %}
+            <tr><td>{{ row.experience }}</td><td>{{ row.vacancy_count }}</td><td>{{ row.share_percent }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}<p class="note">Недостаточно данных.</p>{% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Зарплатные предложения</h2>
+      {% if salary %}
+        <table>
+          <tbody>
+            <tr><th>Вакансий с зарплатой в RUB за месяц</th><td>{{ salary.vacancies_with_rub_salary }}</td></tr>
+            <tr><th>Медиана, ₽</th><td>{{ salary.median_salary_rub|money }}</td></tr>
+            <tr><th>Среднее, ₽</th><td>{{ salary.mean_salary_rub|money }}</td></tr>
+            <tr><th>Q1, ₽</th><td>{{ salary.q1_salary_rub|money }}</td></tr>
+            <tr><th>Q3, ₽</th><td>{{ salary.q3_salary_rub|money }}</td></tr>
+            <tr><th>Минимум, ₽</th><td>{{ salary.min_salary_rub|money }}</td></tr>
+            <tr><th>Максимум, ₽</th><td>{{ salary.max_salary_rub|money }}</td></tr>
+          </tbody>
+        </table>
+      {% else %}<p class="note">Недостаточно данных.</p>{% endif %}
+    </section>
+
+    <section class="panel">
+      <h2>Зарплата по группам опыта</h2>
+      {% if by_exp %}
+        <table>
+          <thead><tr><th>Опыт</th><th>Вакансий с зарплатой</th><th>Медиана, ₽</th><th>Q1–Q3, ₽</th></tr></thead>
+          <tbody>
+          {% for row in by_exp %}
+            <tr>
+              <td>{{ row.experience }}</td>
+              <td>{{ row.vacancies_with_salary }}</td>
+              <td>{{ row.median_salary_rub|money }}</td>
+              <td>{{ row.q1_salary_rub|money }}–{{ row.q3_salary_rub|money }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      {% else %}<p class="note">Недостаточно данных.</p>{% endif %}
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>Материалы проекта</h2>
+    <div class="actions">
+      <a class="button" href="{{ url_for('vacancies') }}">Таблица вакансий</a>
+      <a class="button secondary" href="{{ url_for('analytics') }}">Графики и аналитика</a>
+      <a class="button secondary" href="{{ url_for('dashboard') }}">Полный дашборд</a>
+      <a class="button secondary" href="{{ url_for('api_stats') }}">JSON API: /api/stats</a>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

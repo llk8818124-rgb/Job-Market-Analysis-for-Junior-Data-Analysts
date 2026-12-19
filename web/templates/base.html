@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Junior Data Analyst{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="brand-title">Junior Data Analyst</span>
+      <span class="brand-sub">исследование рынка · hh.ru</span>
+    </a>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}"{% if request.path == '/' %} class="active"{% endif %}>Обзор</a>
+      <a href="{{ url_for('vacancies') }}"{% if request.path == '/vacancies' %} class="active"{% endif %}>Вакансии</a>
+      <a href="{{ url_for('analytics') }}"{% if request.path == '/analytics' %} class="active"{% endif %}>Аналитика</a>
+      <a href="{{ url_for('dashboard') }}"{% if request.path == '/dashboard' %} class="active"{% endif %}>Дашборд</a>
+      <a href="{{ url_for('report') }}"{% if request.path == '/report' %} class="active"{% endif %}>Отчёт</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap footer">
+  Данные: API hh.ru · дата выгрузки: {{ updated_at }}
+</footer>
+</body>
+</html>
